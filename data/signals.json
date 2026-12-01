@@ -1,351 +1,49 @@
 {
-  "updatedAt": "2026-11-27T19:08:46.573Z",
+  "updatedAt": "2026-12-01T07:01:14.753Z",
   "engineVersion": "2.1.0",
   "strategyVersion": "legacy-lockstep-2.1",
-  "durationMs": 477,
+  "durationMs": 15,
   "pairCount": 2,
   "snapshotCount": 4,
   "errorCount": 0,
-  "newsItemCount": 12,
+  "newsItemCount": 11,
   "errors": [],
   "signals": [
     {
       "pair": "XAU/USD",
       "mode": "daily",
       "decimals": 2,
-      "lastClose": 3539,
-      "lastDate": "2026-11-22",
+      "lastClose": 3654.4,
+      "lastDate": "2026-11-27",
       "signal": "HOLD",
-      "suppressionReason": "NO TRADE — stopped at \"RSI Confirmation\"",
+      "suppressionReason": "NO TRADE — stopped at \"Multi-Timeframe Confirmation\"",
       "tradePlan": null,
-      "confidence": 65,
-      "passCount": 3,
-      "gatedCount": 4,
-      "trendLabel": "Bearish — full EMA stack 16<33<55<111 (adaptive periods — full EMA200 needs more history)",
+      "confidence": 59,
+      "passCount": 4,
+      "gatedCount": 5,
+      "trendLabel": "Bearish — full EMA stack 20<50<100<200",
       "structure": "Bearish structure — lower highs & lower lows",
       "structureDetails": {
         "label": "Bearish structure — lower highs & lower lows",
         "score": -15,
-        "source": "close"
+        "source": "OHLC"
       },
       "sr": {
         "resistances": [
-          4019.300049,
-          4063.100098
-        ],
-        "supports": [],
-        "source": "close-price swing levels"
-      },
-      "candlePattern": {
-        "available": false,
-        "direction": null,
-        "pattern": null,
-        "detail": "Not available — valid OHLC candle data is required"
-      },
-      "indicators": {
-        "ema": {
-          "periods": {
-            "p20": 16,
-            "p50": 33,
-            "p100": 55,
-            "p200": 111,
-            "fullStack": false
-          },
-          "values": {
-            "ema20": 3974.9001304116414,
-            "ema50": 4080.105089758526,
-            "ema100": 4138.223201470107,
-            "ema200": 4225.500158689669,
-            "close": 3539
-          },
-          "bullCount": 0,
-          "bearCount": 4
-        },
-        "macd": {
-          "ready": true,
-          "macd": -111.2657444188153,
-          "signal": -72.622130015457,
-          "histogram": -38.6436144033583
-        },
-        "rsi": {
-          "period": 14,
-          "value": 24.584622342389366
-        },
-        "volatility": {
-          "type": "close-volatility",
-          "period": null,
-          "atr": null,
-          "percent": 0.010177546228190011,
-          "buffer": 18.009168050782225
-        }
-      },
-      "pipeline": [
-        {
-          "name": "Trend",
-          "status": "pass",
-          "detail": "Bearish — full EMA stack 16<33<55<111 (adaptive periods — full EMA200 needs more history)"
-        },
-        {
-          "name": "EMA Alignment",
-          "status": "pass",
-          "detail": "Full EMA stack confirms bearish alignment"
-        },
-        {
-          "name": "ADX > 25?",
-          "status": "na",
-          "detail": "Not available — true ADX needs high/low candle data"
-        },
-        {
-          "name": "Volume Confirmed?",
-          "status": "na",
-          "detail": "Not available — spot FX/gold has no centralized exchange volume feed"
-        },
-        {
-          "name": "MACD Confirmation",
-          "status": "pass",
-          "detail": "MACD -111.2657 vs signal -72.6221 — confirms SELL"
-        },
-        {
-          "name": "RSI Confirmation",
-          "status": "fail",
-          "detail": "RSI(14) = 24.6 — outside the 35–55 confirmation band"
-        },
-        {
-          "name": "Multi-Timeframe Confirmation",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Candle Pattern",
-          "status": "na",
-          "detail": "Not available — valid OHLC candle data is required"
-        },
-        {
-          "name": "High-Impact News Filter",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Support/Resistance",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "ATR-style Stop Loss",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Risk:Reward ≥ 1:2",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Confidence Score",
-          "status": "info",
-          "detail": "65% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
-        }
-      ],
-      "data": {
-        "source": "xau-usd-history.json",
-        "validRows": 112,
-        "rejectedRows": 0,
-        "duplicateDates": 0,
-        "firstDate": "2026-07-08",
-        "lastDate": "2026-11-22",
-        "ageDays": 5,
-        "stale": false,
-        "hasOHLC": false
-      },
-      "engineVersion": "2.1.0",
-      "strategyVersion": "legacy-lockstep-2.1"
-    },
-    {
-      "pair": "XAU/USD",
-      "mode": "weekly",
-      "decimals": 2,
-      "lastClose": 3539,
-      "lastDate": "2026-11-22",
-      "signal": "HOLD",
-      "suppressionReason": "NO TRADE — stopped at \"MACD Confirmation\"",
-      "tradePlan": null,
-      "confidence": 50,
-      "passCount": 2,
-      "gatedCount": 3,
-      "trendLabel": "Bearish — full EMA stack 2<5<9<19 (adaptive periods — full EMA200 needs more history)",
-      "structure": "Bearish structure — lower highs & lower lows",
-      "structureDetails": {
-        "label": "Bearish structure — lower highs & lower lows",
-        "score": -15,
-        "source": "close"
-      },
-      "sr": {
-        "resistances": [
-          4053.699951,
-          4072.100098
-        ],
-        "supports": [],
-        "source": "close-price swing levels"
-      },
-      "candlePattern": {
-        "available": false,
-        "direction": null,
-        "pattern": null,
-        "detail": "Not available — valid OHLC candle data is required"
-      },
-      "indicators": {
-        "ema": {
-          "periods": {
-            "p20": 2,
-            "p50": 5,
-            "p100": 9,
-            "p200": 19,
-            "fullStack": false
-          },
-          "values": {
-            "ema20": 3692.320182057056,
-            "ema50": 3870.2460180576836,
-            "ema100": 3978.222482661927,
-            "ema200": 4136.007883178948,
-            "close": 3539
-          },
-          "bullCount": 0,
-          "bearCount": 4
-        },
-        "macd": {
-          "ready": false,
-          "macd": null,
-          "signal": null,
-          "histogram": null
-        },
-        "rsi": {
-          "period": 14,
-          "value": 35.37714555527354
-        },
-        "volatility": {
-          "type": "close-volatility",
-          "period": null,
-          "atr": null,
-          "percent": 0.03057826676373085,
-          "buffer": 54.10824303842174
-        }
-      },
-      "pipeline": [
-        {
-          "name": "Trend",
-          "status": "pass",
-          "detail": "Bearish — full EMA stack 2<5<9<19 (adaptive periods — full EMA200 needs more history)"
-        },
-        {
-          "name": "EMA Alignment",
-          "status": "pass",
-          "detail": "Full EMA stack confirms bearish alignment"
-        },
-        {
-          "name": "ADX > 25?",
-          "status": "na",
-          "detail": "Not available — true ADX needs high/low candle data"
-        },
-        {
-          "name": "Volume Confirmed?",
-          "status": "na",
-          "detail": "Not available — spot FX/gold has no centralized exchange volume feed"
-        },
-        {
-          "name": "MACD Confirmation",
-          "status": "fail",
-          "detail": "Needs 15 more sessions of history for MACD"
-        },
-        {
-          "name": "RSI Confirmation",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Multi-Timeframe Confirmation",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Candle Pattern",
-          "status": "na",
-          "detail": "Not available — valid OHLC candle data is required"
-        },
-        {
-          "name": "High-Impact News Filter",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Support/Resistance",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "ATR-style Stop Loss",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Risk:Reward ≥ 1:2",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
-        },
-        {
-          "name": "Confidence Score",
-          "status": "info",
-          "detail": "50% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
-        }
-      ],
-      "data": {
-        "source": "xau-usd-history.json",
-        "validRows": 112,
-        "rejectedRows": 0,
-        "duplicateDates": 0,
-        "firstDate": "2026-07-08",
-        "lastDate": "2026-11-22",
-        "ageDays": 5,
-        "stale": false,
-        "hasOHLC": false
-      },
-      "engineVersion": "2.1.0",
-      "strategyVersion": "legacy-lockstep-2.1"
-    },
-    {
-      "pair": "GBP/JPY",
-      "mode": "daily",
-      "decimals": 3,
-      "lastClose": 208.69,
-      "lastDate": "2026-11-26",
-      "signal": "HOLD",
-      "suppressionReason": "NO TRADE — no confirmed trend direction yet",
-      "tradePlan": null,
-      "confidence": null,
-      "passCount": 0,
-      "gatedCount": 1,
-      "trendLabel": "Partial bearish lean only (3/4) — not enough to qualify",
-      "structure": "Mixed structure — no clear HH/HL or LH/LL sequence",
-      "structureDetails": {
-        "label": "Mixed structure — no clear HH/HL or LH/LL sequence",
-        "score": 0,
-        "source": "close"
-      },
-      "sr": {
-        "resistances": [
-          208.865,
-          209.88
+          3674.75,
+          3689.084
         ],
         "supports": [
-          208.166875,
-          207.465
+          3627.88989,
+          3614.01001
         ],
-        "source": "close-price swing levels"
+        "source": "OHLC swing levels"
       },
       "candlePattern": {
-        "available": false,
+        "available": true,
         "direction": null,
-        "pattern": null,
-        "detail": "Not available — valid OHLC candle data is required"
+        "pattern": "No strong pattern",
+        "detail": "No qualifying engulfing, pin-bar or doji confirmation"
       },
       "indicators": {
         "ema": {
@@ -357,48 +55,48 @@
             "fullStack": true
           },
           "values": {
-            "ema20": 209.95024558919255,
-            "ema50": 210.63889641178798,
-            "ema100": 211.45327319066553,
-            "ema200": 211.1420785227794,
-            "close": 208.69
+            "ema20": 3728.0827349050865,
+            "ema50": 3903.076285031925,
+            "ema100": 4046.728098247062,
+            "ema200": 4174.610955831066,
+            "close": 3654.39807
           },
-          "bullCount": 1,
-          "bearCount": 3
+          "bullCount": 0,
+          "bearCount": 4
         },
         "macd": {
           "ready": true,
-          "macd": -0.6533997032741468,
-          "signal": -0.26740185425157575,
-          "histogram": -0.385997849022571
+          "macd": -119.08942380722465,
+          "signal": -112.09796390214382,
+          "histogram": -6.991459905080831
         },
         "rsi": {
           "period": 14,
-          "value": 40.509148324940256
+          "value": 40.30303909484016
         },
         "volatility": {
-          "type": "close-volatility",
-          "period": null,
-          "atr": null,
-          "percent": 0.0033241144450437206,
-          "buffer": 0.346854721768087
+          "type": "ATR",
+          "period": 14,
+          "atr": 86.49192719989595,
+          "percent": 0.023667899758905014,
+          "buffer": 43.24596359994798
         }
       },
       "pipeline": [
         {
           "name": "Trend",
-          "status": "fail",
-          "detail": "Partial bearish lean only (3/4) — not enough to qualify"
+          "status": "pass",
+          "detail": "Bearish — full EMA stack 20<50<100<200"
         },
         {
           "name": "EMA Alignment",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
+          "status": "pass",
+          "detail": "Full EMA stack confirms bearish alignment"
         },
         {
           "name": "ADX > 25?",
           "status": "na",
-          "detail": "Not available — true ADX needs high/low candle data"
+          "detail": "OHLC data is available, but ADX remains informationally disabled here to preserve the existing decision engine"
         },
         {
           "name": "Volume Confirmed?",
@@ -407,23 +105,23 @@
         },
         {
           "name": "MACD Confirmation",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
+          "status": "pass",
+          "detail": "MACD -119.0894 vs signal -112.0980 — confirms SELL"
         },
         {
           "name": "RSI Confirmation",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
+          "status": "pass",
+          "detail": "RSI(14) = 40.3 — inside the 35–55 confirmation band"
         },
         {
           "name": "Multi-Timeframe Confirmation",
-          "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
+          "status": "fail",
+          "detail": "Higher-timeframe weekly trend is not clearly aligned yet"
         },
         {
           "name": "Candle Pattern",
-          "status": "na",
-          "detail": "Not available — valid OHLC candle data is required"
+          "status": "info",
+          "detail": "No strong pattern: No qualifying engulfing, pin-bar or doji confirmation"
         },
         {
           "name": "High-Impact News Filter",
@@ -436,9 +134,9 @@
           "detail": "Not reached — an earlier required step failed"
         },
         {
-          "name": "ATR-style Stop Loss",
+          "name": "ATR Stop Loss",
           "status": "skip",
-          "detail": "No confirmed trend direction yet"
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "Risk:Reward ≥ 1:2",
@@ -448,29 +146,29 @@
         {
           "name": "Confidence Score",
           "status": "info",
-          "detail": "No confirmed trend direction yet to score"
+          "detail": "59% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
         }
       ],
       "data": {
-        "source": "frankfurter.dev",
-        "validRows": 294,
-        "rejectedRows": 1,
+        "source": "daily-ohlc.json",
+        "validRows": 600,
+        "rejectedRows": 0,
         "duplicateDates": 0,
-        "firstDate": "2025-10-03",
-        "lastDate": "2026-11-26",
-        "ageDays": 1,
+        "firstDate": "2025-03-14",
+        "lastDate": "2026-11-27",
+        "ageDays": 4,
         "stale": false,
-        "hasOHLC": false
+        "hasOHLC": true
       },
       "engineVersion": "2.1.0",
       "strategyVersion": "legacy-lockstep-2.1"
     },
     {
-      "pair": "GBP/JPY",
+      "pair": "XAU/USD",
       "mode": "weekly",
-      "decimals": 3,
-      "lastClose": 208.22,
-      "lastDate": "2026-11-20",
+      "decimals": 2,
+      "lastClose": 3654.4,
+      "lastDate": "2026-11-27",
       "signal": "HOLD",
       "suppressionReason": "NO TRADE — no confirmed trend direction yet",
       "tradePlan": null,
@@ -478,64 +176,64 @@
       "passCount": 0,
       "gatedCount": 1,
       "trendLabel": "Partial bearish lean only (3/4) — not enough to qualify (adaptive periods — full EMA200 needs more history)",
-      "structure": "Bullish structure — higher highs & higher lows",
+      "structure": "Bearish structure — lower highs & lower lows",
       "structureDetails": {
-        "label": "Bullish structure — higher highs & higher lows",
-        "score": 15,
-        "source": "close"
+        "label": "Bearish structure — lower highs & lower lows",
+        "score": -15,
+        "source": "OHLC"
       },
       "sr": {
         "resistances": [
-          210.72,
-          211.92
+          4149.00711,
+          4245.2002
         ],
         "supports": [
-          208.11,
-          200.87
+          3600,
+          3311.45996
         ],
-        "source": "close-price swing levels"
+        "source": "OHLC swing levels"
       },
       "candlePattern": {
-        "available": false,
+        "available": true,
         "direction": null,
-        "pattern": null,
-        "detail": "Not available — valid OHLC candle data is required"
+        "pattern": "No strong pattern",
+        "detail": "No qualifying engulfing, pin-bar or doji confirmation"
       },
       "indicators": {
         "ema": {
           "periods": {
-            "p20": 8,
-            "p50": 17,
-            "p100": 29,
-            "p200": 59,
+            "p20": 13,
+            "p50": 26,
+            "p100": 44,
+            "p200": 89,
             "fullStack": false
           },
           "values": {
-            "ema20": 210.3746187532642,
-            "ema50": 211.23448654141387,
-            "ema100": 211.5004054934105,
-            "ema200": 210.78002824858754,
-            "close": 208.22
+            "ema20": 3987.6623839450217,
+            "ema50": 4136.983632884021,
+            "ema100": 4166.961189852796,
+            "ema200": 4035.4952272524365,
+            "close": 3654.39807
           },
           "bullCount": 1,
           "bearCount": 3
         },
         "macd": {
           "ready": true,
-          "macd": -0.7364998483144802,
-          "signal": -0.3812416417658432,
-          "histogram": -0.35525820654863705
+          "macd": -167.44380243492878,
+          "signal": -104.06242373386729,
+          "histogram": -63.38137870106149
         },
         "rsi": {
           "period": 14,
-          "value": 42.62867549779763
+          "value": 35.705878163346625
         },
         "volatility": {
-          "type": "close-volatility",
-          "period": null,
-          "atr": null,
-          "percent": 0.0073056549266226805,
-          "buffer": 0.7605917344106873
+          "type": "ATR",
+          "period": 14,
+          "atr": 237.73730818022392,
+          "percent": 0.06505512087801205,
+          "buffer": 118.86865409011196
         }
       },
       "pipeline": [
@@ -552,7 +250,7 @@
         {
           "name": "ADX > 25?",
           "status": "na",
-          "detail": "Not available — true ADX needs high/low candle data"
+          "detail": "OHLC data is available, but ADX remains informationally disabled here to preserve the existing decision engine"
         },
         {
           "name": "Volume Confirmed?",
@@ -576,8 +274,8 @@
         },
         {
           "name": "Candle Pattern",
-          "status": "na",
-          "detail": "Not available — valid OHLC candle data is required"
+          "status": "info",
+          "detail": "No strong pattern: No qualifying engulfing, pin-bar or doji confirmation"
         },
         {
           "name": "High-Impact News Filter",
@@ -590,7 +288,7 @@
           "detail": "Not reached — an earlier required step failed"
         },
         {
-          "name": "ATR-style Stop Loss",
+          "name": "ATR Stop Loss",
           "status": "skip",
           "detail": "No confirmed trend direction yet"
         },
@@ -606,15 +304,323 @@
         }
       ],
       "data": {
-        "source": "frankfurter.dev",
-        "validRows": 294,
-        "rejectedRows": 1,
+        "source": "daily-ohlc.json",
+        "validRows": 600,
+        "rejectedRows": 0,
         "duplicateDates": 0,
-        "firstDate": "2025-10-03",
-        "lastDate": "2026-11-26",
-        "ageDays": 1,
+        "firstDate": "2025-03-14",
+        "lastDate": "2026-11-27",
+        "ageDays": 4,
         "stale": false,
-        "hasOHLC": false
+        "hasOHLC": true
+      },
+      "engineVersion": "2.1.0",
+      "strategyVersion": "legacy-lockstep-2.1"
+    },
+    {
+      "pair": "GBP/JPY",
+      "mode": "daily",
+      "decimals": 3,
+      "lastClose": 208.988,
+      "lastDate": "2026-11-27",
+      "signal": "HOLD",
+      "suppressionReason": "NO TRADE — stopped at \"Multi-Timeframe Confirmation\"",
+      "tradePlan": null,
+      "confidence": 55,
+      "passCount": 4,
+      "gatedCount": 5,
+      "trendLabel": "Bearish — full EMA stack 20<50<100<200",
+      "structure": "Bearish structure — lower highs & lower lows",
+      "structureDetails": {
+        "label": "Bearish structure — lower highs & lower lows",
+        "score": -15,
+        "source": "OHLC"
+      },
+      "sr": {
+        "resistances": [
+          209.08939,
+          209.889465
+        ],
+        "supports": [
+          208.2600784375,
+          207.1386
+        ],
+        "source": "OHLC swing levels"
+      },
+      "candlePattern": {
+        "available": true,
+        "direction": "BUY",
+        "pattern": "Bullish Engulfing",
+        "detail": "Bullish engulfing candle confirms buying pressure"
+      },
+      "indicators": {
+        "ema": {
+          "periods": {
+            "p20": 20,
+            "p50": 50,
+            "p100": 100,
+            "p200": 200,
+            "fullStack": true
+          },
+          "values": {
+            "ema20": 209.44598987091433,
+            "ema50": 210.15094037105868,
+            "ema100": 210.9319154676772,
+            "ema200": 211.4334705050181,
+            "close": 208.98789
+          },
+          "bullCount": 0,
+          "bearCount": 4
+        },
+        "macd": {
+          "ready": true,
+          "macd": -0.6920622093503255,
+          "signal": -0.603809911071839,
+          "histogram": -0.08825229827848646
+        },
+        "rsi": {
+          "period": 14,
+          "value": 43.983560591589814
+        },
+        "volatility": {
+          "type": "ATR",
+          "period": 14,
+          "atr": 1.1956231783569709,
+          "percent": 0.005721016554389687,
+          "buffer": 0.5978115891784854
+        }
+      },
+      "pipeline": [
+        {
+          "name": "Trend",
+          "status": "pass",
+          "detail": "Bearish — full EMA stack 20<50<100<200"
+        },
+        {
+          "name": "EMA Alignment",
+          "status": "pass",
+          "detail": "Full EMA stack confirms bearish alignment"
+        },
+        {
+          "name": "ADX > 25?",
+          "status": "na",
+          "detail": "OHLC data is available, but ADX remains informationally disabled here to preserve the existing decision engine"
+        },
+        {
+          "name": "Volume Confirmed?",
+          "status": "na",
+          "detail": "Not available — spot FX/gold has no centralized exchange volume feed"
+        },
+        {
+          "name": "MACD Confirmation",
+          "status": "pass",
+          "detail": "MACD -0.6921 vs signal -0.6038 — confirms SELL"
+        },
+        {
+          "name": "RSI Confirmation",
+          "status": "pass",
+          "detail": "RSI(14) = 44.0 — inside the 35–55 confirmation band"
+        },
+        {
+          "name": "Multi-Timeframe Confirmation",
+          "status": "fail",
+          "detail": "Higher-timeframe weekly trend is not clearly aligned yet"
+        },
+        {
+          "name": "Candle Pattern",
+          "status": "info",
+          "detail": "Bullish Engulfing: Bullish engulfing candle confirms buying pressure — conflicts with SELL"
+        },
+        {
+          "name": "High-Impact News Filter",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Support/Resistance",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "ATR Stop Loss",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Risk:Reward ≥ 1:2",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Confidence Score",
+          "status": "info",
+          "detail": "55% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
+        }
+      ],
+      "data": {
+        "source": "daily-ohlc.json",
+        "validRows": 600,
+        "rejectedRows": 0,
+        "duplicateDates": 0,
+        "firstDate": "2025-02-20",
+        "lastDate": "2026-11-27",
+        "ageDays": 4,
+        "stale": false,
+        "hasOHLC": true
+      },
+      "engineVersion": "2.1.0",
+      "strategyVersion": "legacy-lockstep-2.1"
+    },
+    {
+      "pair": "GBP/JPY",
+      "mode": "weekly",
+      "decimals": 3,
+      "lastClose": 208.988,
+      "lastDate": "2026-11-27",
+      "signal": "HOLD",
+      "suppressionReason": "NO TRADE — no confirmed trend direction yet",
+      "tradePlan": null,
+      "confidence": null,
+      "passCount": 0,
+      "gatedCount": 1,
+      "trendLabel": "Mixed EMA alignment — no clear trend (adaptive periods — full EMA200 needs more history)",
+      "structure": "Bearish structure — lower highs & lower lows",
+      "structureDetails": {
+        "label": "Bearish structure — lower highs & lower lows",
+        "score": -15,
+        "source": "OHLC"
+      },
+      "sr": {
+        "resistances": [
+          213.77801,
+          215.01404
+        ],
+        "supports": [
+          207.25193,
+          206.88927
+        ],
+        "source": "OHLC swing levels"
+      },
+      "candlePattern": {
+        "available": true,
+        "direction": null,
+        "pattern": "No strong pattern",
+        "detail": "No qualifying engulfing, pin-bar or doji confirmation"
+      },
+      "indicators": {
+        "ema": {
+          "periods": {
+            "p20": 13,
+            "p50": 27,
+            "p100": 46,
+            "p200": 92,
+            "fullStack": false
+          },
+          "values": {
+            "ema20": 210.38495715054503,
+            "ema50": 211.12720769017147,
+            "ema100": 210.08459114100677,
+            "ema200": 205.36283920687242,
+            "close": 208.98789
+          },
+          "bullCount": 2,
+          "bearCount": 2
+        },
+        "macd": {
+          "ready": true,
+          "macd": -0.8494107015662564,
+          "signal": -0.47409087066607036,
+          "histogram": -0.37531983090018606
+        },
+        "rsi": {
+          "period": 14,
+          "value": 44.818385421383525
+        },
+        "volatility": {
+          "type": "ATR",
+          "period": 14,
+          "atr": 3.122347030851603,
+          "percent": 0.014940325158800364,
+          "buffer": 1.5611735154258015
+        }
+      },
+      "pipeline": [
+        {
+          "name": "Trend",
+          "status": "fail",
+          "detail": "Mixed EMA alignment — no clear trend (adaptive periods — full EMA200 needs more history)"
+        },
+        {
+          "name": "EMA Alignment",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "ADX > 25?",
+          "status": "na",
+          "detail": "OHLC data is available, but ADX remains informationally disabled here to preserve the existing decision engine"
+        },
+        {
+          "name": "Volume Confirmed?",
+          "status": "na",
+          "detail": "Not available — spot FX/gold has no centralized exchange volume feed"
+        },
+        {
+          "name": "MACD Confirmation",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "RSI Confirmation",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Multi-Timeframe Confirmation",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Candle Pattern",
+          "status": "info",
+          "detail": "No strong pattern: No qualifying engulfing, pin-bar or doji confirmation"
+        },
+        {
+          "name": "High-Impact News Filter",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Support/Resistance",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "ATR Stop Loss",
+          "status": "skip",
+          "detail": "No confirmed trend direction yet"
+        },
+        {
+          "name": "Risk:Reward ≥ 1:2",
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
+        },
+        {
+          "name": "Confidence Score",
+          "status": "info",
+          "detail": "No confirmed trend direction yet to score"
+        }
+      ],
+      "data": {
+        "source": "daily-ohlc.json",
+        "validRows": 600,
+        "rejectedRows": 0,
+        "duplicateDates": 0,
+        "firstDate": "2025-02-20",
+        "lastDate": "2026-11-27",
+        "ageDays": 4,
+        "stale": false,
+        "hasOHLC": true
       },
       "engineVersion": "2.1.0",
       "strategyVersion": "legacy-lockstep-2.1"

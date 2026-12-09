@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2026-12-03T04:28:31.319Z",
+  "updatedAt": "2026-12-09T23:32:32.624Z",
   "engineVersion": "2.1.0",
   "strategyVersion": "legacy-lockstep-2.1",
-  "durationMs": 16,
+  "durationMs": 15,
   "pairCount": 2,
   "snapshotCount": 4,
   "errorCount": 0,
-  "newsItemCount": 12,
+  "newsItemCount": 10,
   "errors": [],
   "signals": [
     {
       "pair": "XAU/USD",
       "mode": "daily",
       "decimals": 2,
-      "lastClose": 3654.4,
-      "lastDate": "2026-11-27",
+      "lastClose": 3767.99,
+      "lastDate": "2026-12-07",
       "signal": "HOLD",
-      "suppressionReason": "NO TRADE — stopped at \"Multi-Timeframe Confirmation\"",
+      "suppressionReason": "NO TRADE — no confirmed trend direction yet",
       "tradePlan": null,
-      "confidence": 59,
-      "passCount": 4,
-      "gatedCount": 5,
-      "trendLabel": "Bearish — full EMA stack 20<50<100<200",
-      "structure": "Bearish structure — lower highs & lower lows",
+      "confidence": null,
+      "passCount": 0,
+      "gatedCount": 1,
+      "trendLabel": "Partial bearish lean only (3/4) — not enough to qualify",
+      "structure": "Mixed structure — no clear HH/HL or LH/LL sequence",
       "structureDetails": {
-        "label": "Bearish structure — lower highs & lower lows",
-        "score": -15,
+        "label": "Mixed structure — no clear HH/HL or LH/LL sequence",
+        "score": 0,
         "source": "OHLC"
       },
       "sr": {
         "resistances": [
-          3674.75,
-          3689.084
+          3791.11011,
+          3901.17794
         ],
         "supports": [
           3627.88989,
@@ -41,9 +41,9 @@
       },
       "candlePattern": {
         "available": true,
-        "direction": null,
-        "pattern": "No strong pattern",
-        "detail": "No qualifying engulfing, pin-bar or doji confirmation"
+        "direction": "SELL",
+        "pattern": "Bearish Engulfing",
+        "detail": "Bearish engulfing candle confirms selling pressure"
       },
       "indicators": {
         "ema": {
@@ -55,43 +55,43 @@
             "fullStack": true
           },
           "values": {
-            "ema20": 3728.0827349050865,
-            "ema50": 3903.076285031925,
-            "ema100": 4046.728098247062,
-            "ema200": 4174.610955831066,
-            "close": 3654.39807
+            "ema20": 3728.3372069810644,
+            "ema50": 3842.2361332592086,
+            "ema100": 3986.625588879301,
+            "ema200": 4130.555987803765,
+            "close": 3767.99029
           },
-          "bullCount": 0,
-          "bearCount": 4
+          "bullCount": 1,
+          "bearCount": 3
         },
         "macd": {
           "ready": true,
-          "macd": -119.08942380722465,
-          "signal": -112.09796390214382,
-          "histogram": -6.991459905080831
+          "macd": -24.503280633482518,
+          "signal": -59.126152422291106,
+          "histogram": 34.62287178880859
         },
         "rsi": {
           "period": 14,
-          "value": 40.30303909484016
+          "value": 51.76654331992556
         },
         "volatility": {
           "type": "ATR",
           "period": 14,
-          "atr": 86.49192719989595,
-          "percent": 0.023667899758905014,
-          "buffer": 43.24596359994798
+          "atr": 77.97795553141056,
+          "percent": 0.020694839829698858,
+          "buffer": 38.98897776570528
         }
       },
       "pipeline": [
         {
           "name": "Trend",
-          "status": "pass",
-          "detail": "Bearish — full EMA stack 20<50<100<200"
+          "status": "fail",
+          "detail": "Partial bearish lean only (3/4) — not enough to qualify"
         },
         {
           "name": "EMA Alignment",
-          "status": "pass",
-          "detail": "Full EMA stack confirms bearish alignment"
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "ADX > 25?",
@@ -105,23 +105,23 @@
         },
         {
           "name": "MACD Confirmation",
-          "status": "pass",
-          "detail": "MACD -119.0894 vs signal -112.0980 — confirms SELL"
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "RSI Confirmation",
-          "status": "pass",
-          "detail": "RSI(14) = 40.3 — inside the 35–55 confirmation band"
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "Multi-Timeframe Confirmation",
-          "status": "fail",
-          "detail": "Higher-timeframe weekly trend is not clearly aligned yet"
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "Candle Pattern",
           "status": "info",
-          "detail": "No strong pattern: No qualifying engulfing, pin-bar or doji confirmation"
+          "detail": "Bearish Engulfing: Bearish engulfing candle confirms selling pressure"
         },
         {
           "name": "High-Impact News Filter",
@@ -136,7 +136,7 @@
         {
           "name": "ATR Stop Loss",
           "status": "skip",
-          "detail": "Not reached — an earlier required step failed"
+          "detail": "No confirmed trend direction yet"
         },
         {
           "name": "Risk:Reward ≥ 1:2",
@@ -146,7 +146,7 @@
         {
           "name": "Confidence Score",
           "status": "info",
-          "detail": "59% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
+          "detail": "No confirmed trend direction yet to score"
         }
       ],
       "data": {
@@ -154,9 +154,9 @@
         "validRows": 600,
         "rejectedRows": 0,
         "duplicateDates": 0,
-        "firstDate": "2025-03-14",
-        "lastDate": "2026-11-27",
-        "ageDays": 6,
+        "firstDate": "2025-03-26",
+        "lastDate": "2026-12-07",
+        "ageDays": 2,
         "stale": false,
         "hasOHLC": true
       },
@@ -167,8 +167,8 @@
       "pair": "XAU/USD",
       "mode": "weekly",
       "decimals": 2,
-      "lastClose": 3654.4,
-      "lastDate": "2026-11-27",
+      "lastClose": 3793.51,
+      "lastDate": "2026-12-06",
       "signal": "HOLD",
       "suppressionReason": "NO TRADE — no confirmed trend direction yet",
       "tradePlan": null,
@@ -205,35 +205,35 @@
             "p20": 13,
             "p50": 26,
             "p100": 44,
-            "p200": 89,
+            "p200": 88,
             "fullStack": false
           },
           "values": {
-            "ema20": 3987.6623839450217,
-            "ema50": 4136.983632884021,
-            "ema100": 4166.961189852796,
-            "ema200": 4035.4952272524365,
-            "close": 3654.39807
+            "ema20": 3959.9462655707734,
+            "ema50": 4111.543173386434,
+            "ema100": 4147.787758713819,
+            "ema200": 4057.2951036223208,
+            "close": 3793.51267
           },
           "bullCount": 1,
           "bearCount": 3
         },
         "macd": {
           "ready": true,
-          "macd": -167.44380243492878,
-          "signal": -104.06242373386729,
-          "histogram": -63.38137870106149
+          "macd": -169.063696656478,
+          "signal": -117.04899322060791,
+          "histogram": -52.014703435870075
         },
         "rsi": {
           "period": 14,
-          "value": 35.705878163346625
+          "value": 40.541426184404884
         },
         "volatility": {
           "type": "ATR",
           "period": 14,
-          "atr": 237.73730818022392,
-          "percent": 0.06505512087801205,
-          "buffer": 118.86865409011196
+          "atr": 236.68919881425273,
+          "percent": 0.06239314835720655,
+          "buffer": 118.34459940712637
         }
       },
       "pipeline": [
@@ -308,9 +308,9 @@
         "validRows": 600,
         "rejectedRows": 0,
         "duplicateDates": 0,
-        "firstDate": "2025-03-14",
-        "lastDate": "2026-11-27",
-        "ageDays": 6,
+        "firstDate": "2025-03-26",
+        "lastDate": "2026-12-07",
+        "ageDays": 2,
         "stale": false,
         "hasOHLC": true
       },
@@ -321,37 +321,37 @@
       "pair": "GBP/JPY",
       "mode": "daily",
       "decimals": 3,
-      "lastClose": 208.988,
-      "lastDate": "2026-11-27",
+      "lastClose": 208.384,
+      "lastDate": "2026-12-07",
       "signal": "HOLD",
-      "suppressionReason": "NO TRADE — stopped at \"Multi-Timeframe Confirmation\"",
+      "suppressionReason": "NO TRADE — stopped at \"MACD Confirmation\"",
       "tradePlan": null,
-      "confidence": 55,
-      "passCount": 4,
-      "gatedCount": 5,
+      "confidence": 30,
+      "passCount": 2,
+      "gatedCount": 3,
       "trendLabel": "Bearish — full EMA stack 20<50<100<200",
-      "structure": "Bearish structure — lower highs & lower lows",
+      "structure": "Bullish structure — higher highs & higher lows",
       "structureDetails": {
-        "label": "Bearish structure — lower highs & lower lows",
-        "score": -15,
+        "label": "Bullish structure — higher highs & higher lows",
+        "score": 15,
         "source": "OHLC"
       },
       "sr": {
         "resistances": [
           209.08939,
-          209.889465
+          209.87013375
         ],
         "supports": [
-          208.2600784375,
+          208.26510421875,
           207.1386
         ],
         "source": "OHLC swing levels"
       },
       "candlePattern": {
         "available": true,
-        "direction": "BUY",
-        "pattern": "Bullish Engulfing",
-        "detail": "Bullish engulfing candle confirms buying pressure"
+        "direction": null,
+        "pattern": "No strong pattern",
+        "detail": "No qualifying engulfing, pin-bar or doji confirmation"
       },
       "indicators": {
         "ema": {
@@ -363,31 +363,31 @@
             "fullStack": true
           },
           "values": {
-            "ema20": 209.44598987091433,
-            "ema50": 210.15094037105868,
-            "ema100": 210.9319154676772,
-            "ema200": 211.4334705050181,
-            "close": 208.98789
+            "ema20": 209.0101194833066,
+            "ema50": 209.69997936266924,
+            "ema100": 210.54394936109176,
+            "ema200": 211.18240109957932,
+            "close": 208.3837
           },
           "bullCount": 0,
           "bearCount": 4
         },
         "macd": {
           "ready": true,
-          "macd": -0.6920622093503255,
-          "signal": -0.603809911071839,
-          "histogram": -0.08825229827848646
+          "macd": -0.4123863713522553,
+          "signal": -0.46787319012885675,
+          "histogram": 0.05548681877660144
         },
         "rsi": {
           "period": 14,
-          "value": 43.983560591589814
+          "value": 42.42228474380772
         },
         "volatility": {
           "type": "ATR",
           "period": 14,
-          "atr": 1.1956231783569709,
-          "percent": 0.005721016554389687,
-          "buffer": 0.5978115891784854
+          "atr": 1.064277780960302,
+          "percent": 0.005107298608097955,
+          "buffer": 0.532138890480151
         }
       },
       "pipeline": [
@@ -413,23 +413,23 @@
         },
         {
           "name": "MACD Confirmation",
-          "status": "pass",
-          "detail": "MACD -0.6921 vs signal -0.6038 — confirms SELL"
+          "status": "fail",
+          "detail": "MACD -0.4124 vs signal -0.4679 — does not confirm SELL"
         },
         {
           "name": "RSI Confirmation",
-          "status": "pass",
-          "detail": "RSI(14) = 44.0 — inside the 35–55 confirmation band"
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "Multi-Timeframe Confirmation",
-          "status": "fail",
-          "detail": "Higher-timeframe weekly trend is not clearly aligned yet"
+          "status": "skip",
+          "detail": "Not reached — an earlier required step failed"
         },
         {
           "name": "Candle Pattern",
           "status": "info",
-          "detail": "Bullish Engulfing: Bullish engulfing candle confirms buying pressure — conflicts with SELL"
+          "detail": "No strong pattern: No qualifying engulfing, pin-bar or doji confirmation"
         },
         {
           "name": "High-Impact News Filter",
@@ -454,7 +454,7 @@
         {
           "name": "Confidence Score",
           "status": "info",
-          "detail": "55% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
+          "detail": "30% — composite of pipeline pass-rate, market structure, news alignment, candle context and multi-timeframe agreement. It does not override the legacy gate."
         }
       ],
       "data": {
@@ -462,9 +462,9 @@
         "validRows": 600,
         "rejectedRows": 0,
         "duplicateDates": 0,
-        "firstDate": "2025-02-20",
-        "lastDate": "2026-11-27",
-        "ageDays": 6,
+        "firstDate": "2025-03-04",
+        "lastDate": "2026-12-07",
+        "ageDays": 2,
         "stale": false,
         "hasOHLC": true
       },
@@ -475,8 +475,8 @@
       "pair": "GBP/JPY",
       "mode": "weekly",
       "decimals": 3,
-      "lastClose": 208.988,
-      "lastDate": "2026-11-27",
+      "lastClose": 208.641,
+      "lastDate": "2026-12-06",
       "signal": "HOLD",
       "suppressionReason": "NO TRADE — no confirmed trend direction yet",
       "tradePlan": null,
@@ -512,36 +512,36 @@
           "periods": {
             "p20": 13,
             "p50": 27,
-            "p100": 46,
-            "p200": 92,
+            "p100": 45,
+            "p200": 91,
             "fullStack": false
           },
           "values": {
-            "ema20": 210.38495715054503,
-            "ema50": 211.12720769017147,
-            "ema100": 210.08459114100677,
-            "ema200": 205.36283920687242,
-            "close": 208.98789
+            "ema20": 210.1546068979443,
+            "ema50": 210.96054555967578,
+            "ema100": 210.1068245964242,
+            "ema200": 205.74676398232205,
+            "close": 208.641
           },
           "bullCount": 2,
           "bearCount": 2
         },
         "macd": {
           "ready": true,
-          "macd": -0.8494107015662564,
-          "signal": -0.47409087066607036,
-          "histogram": -0.37531983090018606
+          "macd": -0.9079537502999528,
+          "signal": -0.5596056109702812,
+          "histogram": -0.3483481393296717
         },
         "rsi": {
           "period": 14,
-          "value": 44.818385421383525
+          "value": 44.12000550253016
         },
         "volatility": {
           "type": "ATR",
           "period": 14,
-          "atr": 3.122347030851603,
-          "percent": 0.014940325158800364,
-          "buffer": 1.5611735154258015
+          "atr": 3.0935440580267035,
+          "percent": 0.014827114795398333,
+          "buffer": 1.5467720290133518
         }
       },
       "pipeline": [
@@ -616,9 +616,9 @@
         "validRows": 600,
         "rejectedRows": 0,
         "duplicateDates": 0,
-        "firstDate": "2025-02-20",
-        "lastDate": "2026-11-27",
-        "ageDays": 6,
+        "firstDate": "2025-03-04",
+        "lastDate": "2026-12-07",
+        "ageDays": 2,
         "stale": false,
         "hasOHLC": true
       },
